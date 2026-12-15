@@ -115,7 +115,6 @@ export function skiyee(
   }
 
   const typescriptOptions = resolveSubOptions(options, 'typescript')
-  const tsconfigPath = 'tsconfigPath' in typescriptOptions ? typescriptOptions.tsconfigPath : undefined
 
   // Base configs
   configs.push(
@@ -185,8 +184,6 @@ export function skiyee(
     }))
   }
 
-
-
   if (enableUnoCSS) {
     configs.push(unocss({
       ...resolveSubOptions(options, 'unocss'),
@@ -251,9 +248,8 @@ export function resolveSubOptions<K extends keyof SkiyeeEslintConfigOptions>(
   options: SkiyeeEslintConfigOptions,
   key: K,
 ): ResolvedOptions<SkiyeeEslintConfigOptions[K]> {
-  return typeof options[key] === 'boolean'
-    ? {} as any
-    : options[key] || {}
+  const value = options[key]
+  return (typeof value === 'boolean' ? {} : value ?? {}) as ResolvedOptions<SkiyeeEslintConfigOptions[K]>
 }
 
 export function getOverrides<K extends keyof SkiyeeEslintConfigOptions>(

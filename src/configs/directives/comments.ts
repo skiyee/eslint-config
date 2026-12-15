@@ -1,6 +1,5 @@
 import type { FlatConfigItem } from '../../types'
 
-// @ts-expect-error pass check
 import pluginComments from '@eslint-community/eslint-plugin-eslint-comments'
 
 /**

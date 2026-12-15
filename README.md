@@ -17,6 +17,8 @@
 
 ## 安装
 
+需要 ESLint `>=10.4.0` 和 Node.js `^22.22.2 || >=24.15.0`。
+
 ```bash
 # 使用 npm
 npm install -D eslint @skiyee/eslint-config

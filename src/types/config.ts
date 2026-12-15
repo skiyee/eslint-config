@@ -91,8 +91,6 @@ export interface SkiyeeEslintConfigOptions extends OptionComponentExts, OptionPr
    */
   regexp?: boolean | (OptionRegExp & OptionOverrides);
 
-
-
   /**
    * Enable unocss rules.
    *

@@ -4,10 +4,12 @@ import { GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_POSTCSS, GLOB_SCSS, 
 import { ensurePackages, interopDefault, isPackageInScope, parserPlain } from '../../helper/utils'
 import { StylisticConfigDefaults } from '../index'
 
+type PrettierRuleOptions = VendoredPrettierRuleOptions & { parser: string }
+
 function mergePrettierOptions(
   options: VendoredPrettierOptions,
-  overrides: VendoredPrettierRuleOptions = {},
-): VendoredPrettierRuleOptions {
+  overrides: PrettierRuleOptions,
+): PrettierRuleOptions {
   return {
     ...options,
     ...overrides,

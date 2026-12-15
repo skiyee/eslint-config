@@ -36,6 +36,8 @@ export async function vue(
     interopDefault(import('eslint-processor-vue-blocks')),
   ] as const)
 
+  const recommended = pluginVue.configs[vueVersion === 2 ? 'flat/vue2-recommended' : 'flat/recommended']
+
   return [
     {
       languageOptions: {
@@ -75,16 +77,16 @@ export async function vue(
           },
           extraFileExtensions: ['.vue'],
           parser: options.typescript
-            ? await interopDefault(import('@typescript-eslint/parser')) as any
+            ? await interopDefault(import('@typescript-eslint/parser'))
             : null,
           sourceType: 'module',
         },
       },
       name: 'skiyee/vue/rules',
       processor: sfcBlocks === false
-        ? pluginVue.processors['.vue']
+        ? pluginVue.processors.vue
         : mergeProcessors([
-            pluginVue.processors['.vue'],
+            pluginVue.processors.vue,
             processorVueBlocks({
               ...sfcBlocks,
               blocks: {
@@ -94,19 +96,7 @@ export async function vue(
             }),
           ]),
       rules: {
-        ...pluginVue.configs.base.rules as any,
-
-        ...vueVersion === 2
-          ? {
-              ...pluginVue.configs.essential.rules as any,
-              ...pluginVue.configs['strongly-recommended'].rules as any,
-              ...pluginVue.configs.recommended.rules as any,
-            }
-          : {
-              ...pluginVue.configs['vue3-essential'].rules as any,
-              ...pluginVue.configs['vue3-strongly-recommended'].rules as any,
-              ...pluginVue.configs['vue3-recommended'].rules as any,
-            },
+        ...recommended.reduce<FlatConfigItem['rules']>((rules, config) => ({ ...rules, ...config.rules }), {}),
 
         'node/prefer-global/process': 'off',
         'ts/explicit-function-return-type': 'off',
@@ -119,9 +109,11 @@ export async function vue(
         'vue/component-name-in-template-casing': ['error', 'PascalCase', {
           globals: [
             // VueRouter
-            'RouterView', 'RouterLink',
+            'RouterView',
+            'RouterLink',
             // Oiyo
-            'OiyoLayout', 'OiyoPage',
+            'OiyoLayout',
+            'OiyoPage',
           ],
           ignores: [
             /** UniApp 内置组件 */
@@ -192,8 +184,6 @@ export async function vue(
           registeredComponentsOnly: false,
         }],
         'vue/component-options-name-casing': ['error', 'PascalCase'],
-        // this is deprecated
-        'vue/component-tags-order': 'off',
         'vue/custom-event-name-casing': ['error', 'camelCase'],
         'vue/define-macros-order': ['error', {
           order: ['defineOptions', 'defineProps', 'defineModel', 'defineEmits', 'defineSlots'],
@@ -257,7 +247,7 @@ export async function vue(
               'vue/keyword-spacing': ['error', { after: true, before: true }],
               'vue/object-curly-newline': 'off',
               'vue/object-curly-spacing': ['error', 'always'],
-              'vue/object-property-newline': ['error', { allowMultiplePropertiesPerLine: true }],
+              'vue/object-property-newline': ['error', { allowAllPropertiesOnSameLine: true }],
               'vue/operator-linebreak': ['error', 'before'],
               'vue/padding-line-between-blocks': ['error', 'always'],
               'vue/quote-props': ['error', 'consistent-as-needed'],

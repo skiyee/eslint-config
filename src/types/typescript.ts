@@ -38,9 +38,9 @@ export interface OptionTypeScriptEnable {
   typescript?: boolean;
 }
 
-export type OptionTypescript =
-  (OptionTypeScriptWithTypes & OptionOverrides)
-  | (OptionTypeScriptParserOptions & OptionOverrides)
+export type OptionTypescript
+  = (OptionTypeScriptWithTypes & OptionOverrides)
+    | (OptionTypeScriptParserOptions & OptionOverrides)
 
 export interface TypescriptOptions extends
   OptionFiles,

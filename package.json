@@ -2,7 +2,7 @@
   "name": "@skiyee/eslint-config",
   "type": "module",
   "version": "0.2.1",
-  "packageManager": "pnpm@10.34.1",
+  "packageManager": "pnpm@10.34.10",
   "description": "skiyee's eslint config",
   "author": {
     "name": "skiyee",
@@ -33,6 +33,9 @@
   "files": [
     "dist"
   ],
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
   "scripts": {
     "typegen": "esno scripts/typegen.ts",
     "lint:fix": "eslint . --fix",
@@ -41,11 +44,12 @@
     "release": "bumpp"
   },
   "peerDependencies": {
-    "@unocss/eslint-plugin": ">=65.4.3",
-    "@vitest/eslint-plugin": ">=1.1.25",
-    "eslint": "^9.19.0",
-    "eslint-plugin-format": ">=1.0.1",
-    "eslint-plugin-no-only-tests": ">=3.3.0"
+    "@unocss/eslint-plugin": ">=66.13.0",
+    "@vitest/eslint-plugin": ">=1.6.27",
+    "eslint": ">=10.4.0",
+    "eslint-plugin-format": ">=1.5.0",
+    "eslint-plugin-no-only-tests": ">=3.4.0",
+    "typescript": ">=5.0.0 <6.1.0"
   },
   "peerDependenciesMeta": {
     "@unocss/eslint-plugin": {
@@ -59,50 +63,53 @@
     },
     "eslint-plugin-no-only-tests": {
       "optional": true
+    },
+    "typescript": {
+      "optional": true
     }
   },
   "dependencies": {
-    "@antfu/install-pkg": "^1.0.0",
-    "@clack/prompts": "^0.9.1",
-    "@eslint-community/eslint-plugin-eslint-comments": "^4.4.1",
-    "@stylistic/eslint-plugin": "^3.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.22.0",
-    "@typescript-eslint/parser": "^8.22.0",
-    "eslint-config-flat-gitignore": "^2.0.0",
-    "eslint-flat-config-utils": "^2.0.0",
-    "eslint-merge-processors": "^1.0.0",
-    "eslint-plugin-command": "^3.0.0",
-    "eslint-plugin-import-x": "^4.6.1",
-    "eslint-plugin-jsdoc": "^50.6.3",
-    "eslint-plugin-jsonc": "^2.19.1",
-    "eslint-plugin-n": "^17.15.1",
-    "eslint-plugin-perfectionist": "^4.7.0",
-    "eslint-plugin-regexp": "^2.7.0",
-    "eslint-plugin-unicorn": "^56.0.1",
-    "eslint-plugin-unused-imports": "^4.1.4",
-    "eslint-plugin-vue": "^9.32.0",
-    "eslint-processor-vue-blocks": "^1.0.0",
-    "globals": "^15.14.0",
-    "jsonc-eslint-parser": "^2.4.0",
-    "local-pkg": "^1.0.0",
-    "vue-eslint-parser": "^9.4.3"
+    "@antfu/install-pkg": "^2.1.0",
+    "@clack/prompts": "^1.9.0",
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint-config-flat-gitignore": "^2.4.0",
+    "eslint-flat-config-utils": "^3.2.0",
+    "eslint-merge-processors": "^2.0.0",
+    "eslint-plugin-command": "^4.0.0",
+    "eslint-plugin-import-x": "^4.20.1",
+    "eslint-plugin-jsdoc": "^65.8.2",
+    "eslint-plugin-jsonc": "^3.4.2",
+    "eslint-plugin-n": "^18.6.0",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "eslint-plugin-regexp": "^3.3.3",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "eslint-plugin-vue": "^10.13.0",
+    "eslint-processor-vue-blocks": "^2.0.0",
+    "globals": "^17.15.0",
+    "jsonc-eslint-parser": "^3.3.2",
+    "local-pkg": "^2.0.0",
+    "vue-eslint-parser": "^10.5.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.6.1",
-    "@commitlint/config-conventional": "^19.6.0",
-    "@types/node": "^22.12.0",
-    "@unocss/eslint-plugin": "^65.4.3",
-    "@vitest/eslint-plugin": "^1.1.25",
-    "bumpp": "^10.0.1",
-    "commitizen": "^4.3.1",
-    "cz-git": "^1.11.0",
-    "eslint": "^9.19.0",
-    "eslint-plugin-format": "^1.0.1",
-    "eslint-plugin-no-only-tests": "^3.3.0",
-    "eslint-typegen": "^1.0.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^24.19.5",
+    "@unocss/eslint-plugin": "^66.14.0",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "bumpp": "^12.3.0",
+    "commitizen": "^6.1.0",
+    "cz-git": "^1.14.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-format": "^2.0.1",
+    "eslint-plugin-no-only-tests": "^3.4.0",
+    "eslint-typegen": "^2.3.2",
     "esno": "^4.8.0",
-    "tsdown": "^0.22.3",
-    "typescript": "^5.9.3"
+    "tsdown": "^0.23.10",
+    "typescript": "~6.0.3"
   },
   "config": {
     "commitizen": {

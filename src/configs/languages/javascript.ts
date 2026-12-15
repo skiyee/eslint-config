@@ -105,11 +105,13 @@ export async function javascript(
           builtinGlobals: false,
         }],
         'no-regex-spaces': 'error',
-        'no-restricted-globals': ['error',
+        'no-restricted-globals': [
+          'error',
           { message: 'Use `globalThis` instead.', name: 'global' },
           { message: 'Use `globalThis` instead.', name: 'self' },
         ],
-        'no-restricted-properties': ['error',
+        'no-restricted-properties': [
+          'error',
           { message: 'Use `Object.getPrototypeOf` or `Object.setPrototypeOf` instead.', property: '__proto__' },
           { message: 'Use `Object.defineProperty` instead.', property: '__defineGetter__' },
           { message: 'Use `Object.defineProperty` instead.', property: '__defineSetter__' },
@@ -166,11 +168,13 @@ export async function javascript(
         'one-var': ['error', {
           initialized: 'never',
         }],
-        'prefer-arrow-callback': ['error',
+        'prefer-arrow-callback': [
+          'error',
           {
             allowNamedFunctions: false,
             allowUnboundThis: true,
-          }],
+          },
+        ],
         'prefer-const': ['error', {
           destructuring: 'all',
           ignoreReadBeforeAssign: true,
@@ -194,7 +198,8 @@ export async function javascript(
           varsIgnorePattern: '^_',
         }],
         'use-isnan': ['error', {
-          enforceForIndexOf: true, enforceForSwitchCase: true,
+          enforceForIndexOf: true,
+          enforceForSwitchCase: true,
         }],
         'valid-typeof': ['error', {
           requireStringLiterals: true,
